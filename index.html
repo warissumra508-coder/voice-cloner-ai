@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoiceClone AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100d20;color:white;
+ font-family:Arial,sans-serif;padding:20px
+}
+.container{max-width:750px;margin:30px auto}
+header{text-align:center;margin-bottom:30px}
+h1{font-size:32px;color:#b99aff}
+header p{color:#aaa}
+.card{
+ background:#201a35;border:1px solid #41345f;
+ border-radius:16px;padding:22px;margin:18px 0
+}
+h2{font-size:19px}
+label{display:block;margin:15px 0 8px}
+input,textarea,select{
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid #51456e;background:#120f20;
+ color:white
+}
+textarea{height:120px;resize:vertical}
+button{
+ width:100%;padding:14px;border:0;border-radius:9px;
+ background:linear-gradient(90deg,#7042dc,#a855f7);
+ color:white;font-size:16px;font-weight:bold;
+ cursor:pointer;margin-top:15px
+}
+button:disabled{opacity:.5}
+.note{color:#aaa;font-size:13px;line-height:1.6}
+.status{color:#c4a5ff;margin-top:12px}
+audio{width:100%;margin-top:15px}
+footer{text-align:center;color:#888;font-size:12px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>🎙️ VoiceClone AI</h1>
+<p>AI Voice Studio | Urdu + English</p>
+</header>
+
+<div class="card">
+<h2>1. Upload Your Voice</h2>
+<label>Voice Name</label>
+<input id="voiceName" placeholder="My Voice">
+
+<label>Choose Audio</label>
+<input id="voiceFile" type="file" accept=".wav,.mp3">
+
+<p class="note">Upload only your own voice or a recording you have permission to use.</p>
+
+<label>
+<input id="consent" type="checkbox" style="width:auto">
+ I authorize cloning this voice.
+</label>
+
+<button id="cloneBtn">Upload Voice</button>
+<div class="status" id="cloneStatus"></div>
+</div>
+
+<div class="card">
+<h2>2. Generate Speech</h2>
+
+<label>Language</label>
+<select id="language">
+<option value="ur">Urdu</option>
+<option value="en">English</option>
+</select>
+
+<label>Enter Text</label>
+<textarea id="text" maxlength="1000"
+placeholder="Apna Urdu ya English text yahan likhein..."></textarea>
+
+<button id="generateBtn">Generate AI Voice</button>
+<div class="status" id="generateStatus"></div>
+
+<audio id="player" controls hidden></audio>
+<a id="download" hidden download="voice.wav">Download Audio</a>
+</div>
+
+<footer>VoiceClone AI · Authorized voice use only</footer>
+</div>
+
+<script>
+const API = "";
+let currentVoice = "";
+
+document.getElementById("cloneBtn").onclick = async () => {
+ const file=document.getElementById("voiceFile").files[0];
+ const name=document.getElementById("voiceName").value.trim();
+
+ if(!file || !name || !document.getElementById("consent").checked){
+  document.getElementById("cloneStatus").textContent=
+  "Enter voice name, choose audio and confirm permission.";
+  return;
+ }
+
+ document.getElementById("cloneStatus").textContent=
+ "Voice upload service will be connected in the next setup step.";
+};
+
+document.getElementById("generateBtn").onclick = () => {
+ document.getElementById("generateStatus").textContent=
+ "AI generation engine is not connected yet. Backend setup is next.";
+};
+</script>
+</body>
+</html>
